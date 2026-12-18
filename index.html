@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ArpTis - Multi-Vendor Marketplace</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; background: #f6f7f9; color: #1f2937; }
+    header { background: #111827; color: #fff; padding: 16px 24px; display: flex; justify-content: space-between; align-items: center; }
+    .container { max-width: 1000px; margin: 24px auto; padding: 0 16px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+    .card { background: #fff; border-radius: 10px; padding: 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+    .price { font-weight: bold; color: #0f766e; margin: 8px 0; }
+    button { background: #111827; color: #fff; border: 0; padding: 8px 14px; border-radius: 6px; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <header>
+    <h2>ArpTis</h2>
+    <span>মাল্টি-ভেন্ডর মার্কেটপ্লেস</span>
+  </header>
+  <main class="container">
+    <h3>জনপ্রিয় পণ্য</h3>
+    <div class="grid">
+      <div class="card">
+        <h4>ভেন্ডর ১: হ্যান্ডক্রাফট ব্যাগ</h4>
+        <p class="price">৳১,২০০</p>
+        <button onclick="alert('কার্টে যুক্ত হয়েছে')">কার্টে যোগ করুন</button>
+      </div>
+      <div class="card">
+        <h4>ভেন্ডর ২: ওয়্যারলেস হেডসেট</h4>
+        <p class="price">৳২,৪৫০</p>
+        <button onclick="alert('কার্টে যুক্ত হয়েছে')">কার্টে যোগ করুন</button>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
