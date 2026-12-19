@@ -1,38 +1,142 @@
+
 <!DOCTYPE html>
 <html lang="bn">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ArpTis - Multi-Vendor Marketplace</title>
-  <style>
-    body { font-family: Arial, sans-serif; margin: 0; background: #f6f7f9; color: #1f2937; }
-    header { background: #111827; color: #fff; padding: 16px 24px; display: flex; justify-content: space-between; align-items: center; }
-    .container { max-width: 1000px; margin: 24px auto; padding: 0 16px; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
-    .card { background: #fff; border-radius: 10px; padding: 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
-    .price { font-weight: bold; color: #0f766e; margin: 8px 0; }
-    button { background: #111827; color: #fff; border: 0; padding: 8px 14px; border-radius: 6px; cursor: pointer; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ArpTis - Marketplace</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f5f7fb;color:#18212f}
+header{background:#101d35;color:white;padding:18px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.logo{font-size:27px;font-weight:bold;color:#fff}
+button{border:0;border-radius:9px;padding:11px 15px;background:#1769e0;color:white;font-weight:bold;cursor:pointer}
+header button{background:white;color:#101d35}
+.search{display:flex;gap:8px;margin-top:18px}
+.search input{flex:1;min-width:0;padding:13px;border:0;border-radius:9px;font-size:16px}
+.container{max-width:1100px;margin:auto;padding:18px}
+h2{margin-top:25px}
+.categories{display:flex;gap:9px;overflow:auto;padding:8px 0}
+.categories button{white-space:nowrap;background:white;color:#18212f;border:1px solid #ddd}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.card{background:white;padding:13px;border-radius:13px;box-shadow:0 2px 9px #0000000d}
+.photo{height:110px;background:#e9eff9;border-radius:10px;display:grid;place-items:center;font-size:48px}
+.card h3{font-size:16px;margin:12px 0 7px}
+.price{color:#087b4b;font-weight:bold;font-size:18px}
+.small{font-size:13px;color:#687386}
+.panel{background:white;padding:16px;border-radius:13px;margin-top:20px}
+input,select{padding:12px;border:1px solid #ccd3df;border-radius:8px;width:100%;margin:6px 0 12px;font-size:15px}
+footer{text-align:center;padding:25px;color:#667085}
+@media(min-width:650px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.photo{height:145px}}
+</style>
 </head>
 <body>
-  <header>
-    <h2>ArpTis</h2>
-    <span>মাল্টি-ভেন্ডর মার্কেটপ্লেস</span>
-  </header>
-  <main class="container">
-    <h3>জনপ্রিয় পণ্য</h3>
-    <div class="grid">
-      <div class="card">
-        <h4>ভেন্ডর ১: হ্যান্ডক্রাফট ব্যাগ</h4>
-        <p class="price">৳১,২০০</p>
-        <button onclick="alert('কার্টে যুক্ত হয়েছে')">কার্টে যোগ করুন</button>
-      </div>
-      <div class="card">
-        <h4>ভেন্ডর ২: ওয়্যারলেস হেডসেট</h4>
-        <p class="price">৳২,৪৫০</p>
-        <button onclick="alert('কার্টে যুক্ত হয়েছে')">কার্টে যোগ করুন</button>
-      </div>
-    </div>
-  </main>
+<header>
+ <div class="top">
+  <div class="logo">ArpTis</div>
+  <div>
+   <button onclick="changeLang()" id="lang">English</button>
+   <button onclick="showCart()">🛒 <span id="count">0</span></button>
+  </div>
+ </div>
+ <div class="search">
+  <input id="search" placeholder="পণ্য খুঁজুন..." oninput="render()">
+  <button onclick="render()">খুঁজুন</button>
+ </div>
+</header>
+
+<main class="container">
+ <h2 id="welcome">সব কেনাকাটা, এক জায়গায়</h2>
+ <p id="intro">ArpTis-এ কিনুন ও বিক্রি করুন সহজেই।</p>
+
+ <h2 id="catTitle">ক্যাটাগরি</h2>
+ <div class="categories">
+  <button onclick="filterCat('সব')">সব</button>
+  <button onclick="filterCat('ইলেকট্রনিক্স')">ইলেকট্রনিক্স</button>
+  <button onclick="filterCat('ফ্যাশন')">ফ্যাশন</button>
+  <button onclick="filterCat('ব্যাগ')">ব্যাগ</button>
+  <button onclick="filterCat('অন্যান্য')">অন্যান্য</button>
+ </div>
+
+ <h2 id="popular">জনপ্রিয় পণ্য</h2>
+ <div class="grid" id="products"></div>
+
+ <section class="panel">
+  <h2 id="sellTitle">আপনিও বিক্রি শুরু করুন</h2>
+  <p id="sellInfo">বিক্রেতা হিসেবে পণ্যের তথ্য যোগ করুন।</p>
+  <input id="pname" placeholder="পণ্যের নাম">
+  <input id="pprice" type="number" placeholder="দাম (BDT)">
+  <select id="pcat">
+   <option>অন্যান্য</option><option>ইলেকট্রনিক্স</option>
+   <option>ফ্যাশন</option><option>ব্যাগ</option>
+  </select>
+  <button onclick="addProduct()" id="addBtn">পণ্য যোগ করুন</button>
+  <p class="small">প্রতি যোগ্য বিক্রিতে ArpTis-এর নির্ধারিত কমিশন ১০%।</p>
+ </section>
+
+ <section class="panel" id="cartPanel" style="display:none">
+  <h2>🛒 Cart</h2>
+  <div id="cartItems"></div>
+  <button onclick="hideCart()">বন্ধ করুন</button>
+ </section>
+</main>
+
+<footer>© 2026 ArpTis Marketplace</footer>
+
+<script>
+let products=[
+ {name:"হ্যান্ডব্যাগ",price:1200,cat:"ব্যাগ",emoji:"👜"},
+ {name:"ওয়্যারলেস হেডফোন",price:1450,cat:"ইলেকট্রনিক্স",emoji:"🎧"},
+ {name:"স্মার্ট ঘড়ি",price:2200,cat:"ইলেকট্রনিক্স",emoji:"⌚"},
+ {name:"টি-শার্ট",price:650,cat:"ফ্যাশন",emoji:"👕"}
+];
+let cart=[];
+let category="সব";
+let english=false;
+
+function render(){
+ let q=document.getElementById("search").value.toLowerCase();
+ let list=products.filter(p=>(category==="সব"||p.cat===category)&&p.name.toLowerCase().includes(q));
+ document.getElementById("products").innerHTML=list.map((p,i)=>`
+ <div class="card">
+ <div class="photo">${p.emoji}</div>
+ <h3>${p.name}</h3>
+ <div class="price">৳${p.price.toLocaleString("en-US")}</div>
+ <p class="small">${p.cat}</p>
+ <button onclick="addCart(${products.indexOf(p)})">কার্টে যোগ করুন</button>
+ </div>`).join("")||"<p>কোনো পণ্য পাওয়া যায়নি।</p>";
+}
+function filterCat(c){category=c;render()}
+function addCart(i){cart.push(products[i]);document.getElementById("count").textContent=cart.length;alert("পণ্য কার্টে যোগ হয়েছে।")}
+function showCart(){
+ document.getElementById("cartPanel").style.display="block";
+ document.getElementById("cartItems").innerHTML=cart.map(p=>`<p>${p.name} — ৳${p.price}</p>`).join("")||"কার্ট খালি।";
+}
+function hideCart(){document.getElementById("cartPanel").style.display="none"}
+function addProduct(){
+ let name=document.getElementById("pname").value.trim();
+ let price=Number(document.getElementById("pprice").value);
+ let cat=document.getElementById("pcat").value;
+ if(!name||price<=0){alert("পণ্যের নাম ও সঠিক দাম দিন।");return}
+ products.push({name,price,cat,emoji:"📦"});
+ document.getElementById("pname").value="";
+ document.getElementById("pprice").value="";
+ render();
+ alert("ডেমো হিসেবে পণ্য যোগ হয়েছে।");
+}
+function changeLang(){
+ english=!english;
+ document.getElementById("lang").textContent=english?"বাংলা":"English";
+ document.getElementById("welcome").textContent=english?"Everything in one marketplace":"সব কেনাকাটা, এক জায়গায়";
+ document.getElementById("intro").textContent=english?"Buy and sell easily on ArpTis.":"ArpTis-এ কিনুন ও বিক্রি করুন সহজেই।";
+ document.getElementById("catTitle").textContent=english?"Categories":"ক্যাটাগরি";
+ document.getElementById("popular").textContent=english?"Popular Products":"জনপ্রিয় পণ্য";
+ document.getElementById("sellTitle").textContent=english?"Start Selling":"আপনিও বিক্রি শুরু করুন";
+ document.getElementById("sellInfo").textContent=english?"Add your product details below.":"বিক্রেতা হিসেবে পণ্যের তথ্য যোগ করুন।";
+ document.getElementById("addBtn").textContent=english?"Add Product":"পণ্য যোগ করুন";
+}
+render();
+</script>
 </body>
 </html>
